@@ -25,6 +25,11 @@ def main() -> None:
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(line)
     os.chmod(path, 0o644)
+    # Verify the write landed intact: read back and compare exactly.
+    # A truncated or failed write must not pass silently.
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        written = f.read()
+    assert written == line, "entry.txt content mismatch after write"
 
 
 if __name__ == "__main__":
